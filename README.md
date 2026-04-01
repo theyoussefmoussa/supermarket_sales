@@ -1,29 +1,30 @@
-# 🛒 Supermarket Sales — Exploratory Data Analysis
+# Supermarket Sales — Exploratory Data Analysis
 
 A structured Exploratory Data Analysis (EDA) on a 1,000-row supermarket sales dataset sourced from Kaggle. The goal is to uncover sales patterns, customer behavior, and product performance across three branches — and translate raw transactional data into clear, actionable business insights using Python.
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 supermarket_sales/
 │
-├── supermarket_sales_eda.ipynb   # Main analysis notebook
-├── supermarket_sales.csv         # Raw dataset
-└── README.md                     # Project documentation
+├── graphs/                        # Exported visualizations
+├── supermarket_sales_eda.ipynb    # Main analysis notebook
+├── supermarket_sales.csv          # Raw dataset
+├── .gitignore                     # Git ignore rules
+└── README.md                      # Project documentation
 ```
 
 ---
 
-## 📊 Dataset Overview
+## Dataset Overview
 
 | Property | Details |
 |---|---|
-| **Source** | [Kaggle — Supermarket Sales](https://www.kaggle.com/datasets/aungpyaeap/supermarket-sales) |
 | **Rows** | 1,000 transactions |
 | **Original Columns** | 17 |
-| **Cleaned Columns** | 11 |
+| **Cleaned Columns** | 10 |
 | **Time Period** | January 2019 – March 2019 |
 | **Branches** | 3 cities — Yangon, Naypyitaw, Mandalay |
 
@@ -41,7 +42,7 @@ supermarket_sales/
 | `Cost of Goods Sold` | Numeric | Direct production/purchase cost |
 | `Payment` | Categorical | Cash, Credit card, or E-wallet |
 | `Rating` | Numeric | Customer satisfaction score (1–10) |
-| `Date` / `Hour` | DateTime | Transaction timestamp — split for time analysis |
+| `Hour` | Numeric | Transaction hour — extracted from Time |
 
 ---
 
@@ -63,6 +64,7 @@ Applied systematic cleaning decisions, each backed by a logical or mathematical 
 - **Renamed columns** for clarity — `cogs` → `Cost of Goods Sold`, standardized casing
 - **No duplicates found** — verified with `df.duplicated()`
 - **Fixed data types** — `Date` parsed to `datetime` and decomposed into `Year`, `Month`, `Day`; `Time` parsed once with `format='%H:%M'` and `Hour` extracted; all categorical columns cast to `category` dtype for memory efficiency
+- **Dropped `Date` and `Time`** after feature extraction — no longer needed
 - **Outlier detection** via IQR — flagged high-value rows in `Total`, `COGS`, and `Gross income`; confirmed as legitimate bulk transactions, retained intentionally
 - **Removed 5 redundant columns** with documented justification:
 
@@ -96,7 +98,7 @@ Planned: translate findings into concrete recommendations for branch managers an
 | 🗑️ 5 columns removed | Eliminated through mathematical checks and logical deduction |
 | 📈 Right-skewed transactions | A small number of high-value sales pull the mean above the median |
 | 🏙️ 3 distinct markets | Each city operates independently — enables branch-level comparison |
-| ⏰ Hour-level granularity | Time data preserved for peak-hour analysis in upcoming stages |
+| ⏰ Hour-level granularity | Hour extracted from Time for peak-hour analysis in upcoming stages |
 
 ---
 
